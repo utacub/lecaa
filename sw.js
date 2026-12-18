@@ -1,6 +1,6 @@
 // LECAA: treballador de servei per instal·lar l'aplicació i fer-la servir sense connexió.
 // La pàgina (lecaa-pwa.js) descarrega els recursos a la memòria cau RECURSOS; aquí només se serveixen.
-const VERSIO = '185cb06e22dd';
+const VERSIO = 'd70e3162a5f1';
 const NUCLI = 'lecaa-nucli-' + VERSIO;
 const RECURSOS = 'lecaa-recursos';
 const FITXERS_NUCLI = ["./", "index.html", "lecaa-pwa.js", "manifest.webmanifest", "pwa-fitxers.json", "icones/icona-192.png", "icones/icona-512.png", "icones/icona-maskable-512.png"];
