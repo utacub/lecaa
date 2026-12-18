@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ca"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-MLCUjpfLTd021Hlo0koyp+c3sQApkBQeLxQTrcWBkWA='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'; frame-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/Fu7oIuW4+qj3Row43Gr0fLbhupGijGIOEZJi8GgsNM='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'; frame-src 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="lecaa-revision" content="2026-11-05-contrasenya-v45.3">
-<title>LECAA · v45.3</title>
+<meta name="lecaa-revision" content="2026-12-18-lector-ocular-v45.4">
+<title>LECAA · v45.4</title>
 <meta name="description" content="Aplicació per aprendre a llegir i escriure en català, pensada per a alumnes que usen CAA">
 
 
@@ -709,6 +709,36 @@ button:disabled>*{opacity:1}
 .pwa-status{flex-basis:100%;margin:0;max-width:none;line-height:1.5}
 .pwa-status button{margin-left:10px}
 
+
+/* LECAA 45.4: rest cell for gaze access. */
+.rest-cell{--rest:7.5rem;--depth:color-mix(in srgb,var(--ink) 14%,transparent);position:absolute;z-index:6;width:var(--rest);height:var(--rest);display:grid;place-content:center;justify-items:center;gap:6px;padding:8px;border:1px solid var(--line);border-radius:18px;background:var(--surface,#fff);color:var(--ink);font-family:var(--font-learn,inherit);font-size:clamp(.85rem,calc(var(--rest)*.14),1.15rem);font-weight:400;line-height:1.1;cursor:pointer;box-shadow:inset 0 1px 0 #ffffff80,0 4px 0 var(--depth)}
+.rest-cell.rest-size-s{--rest:5.5rem}.rest-cell.rest-size-l{--rest:10rem}
+.rest-cell .rest-icon{color:var(--accent)}
+.rest-cell .svg-icon,.rest-cell .svg-icon svg{display:block;width:calc(var(--rest)*.3);height:calc(var(--rest)*.3)}
+.rest-cell .rest-icon-on{display:none}.rest-cell.on .rest-icon-on{display:block}.rest-cell.on .rest-icon-off{display:none}
+.rest-cell.on{background:var(--mint,#e3efeb);border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent),0 4px 0 var(--depth)}
+.rest-cell.rest-tl{top:12px;left:12px}.rest-cell.rest-tr{top:12px;right:12px}
+.rest-cell.rest-l{top:50%;left:12px;translate:0 -50%}.rest-cell.rest-r{top:50%;right:12px;translate:0 -50%}
+.rest-cell.rest-bl{bottom:16px;left:12px}.rest-cell.rest-br{bottom:16px;right:12px}
+/* The coloured bands keep the full width; only their content leaves room for the cell. */
+.stage.has-rest{--rest-room:calc(7.5rem + 24px)}.stage.has-rest-size-s{--rest-room:calc(5.5rem + 24px)}.stage.has-rest-size-l{--rest-room:calc(10rem + 24px)}
+.stage.has-rest-l .task-band,.stage.has-rest-tl .mentor,.stage.has-rest-tl .task-band,.stage.has-rest-bl .controls,.stage.has-rest-bl.has-rest-size-l .task-band,.stage.has-rest-l:not(.task-banded) .stage-main,.stage.has-rest-tl:not(.task-banded) .stage-main,.stage.has-rest-bl:not(.task-banded) .stage-main{padding-left:var(--rest-room)!important}
+.stage.has-rest-r .task-band,.stage.has-rest-tr .mentor,.stage.has-rest-tr .task-band,.stage.has-rest-br .controls,.stage.has-rest-br.has-rest-size-l .task-band,.stage.has-rest-r:not(.task-banded) .stage-main,.stage.has-rest-tr:not(.task-banded) .stage-main,.stage.has-rest-br:not(.task-banded) .stage-main{padding-right:var(--rest-room)!important}
+/* LECAA 45.4: larger writing keys with gaze access. */
+.stage.gaze-access .writing-main .kbd:not(.fk-kbd){width:100%;container-type:inline-size}
+@media(orientation:portrait){.stage.gaze-access .writing-main .kbd:not(.fk-kbd){container-type:normal}}
+.stage.gaze-access .writing-main .kbd:not(.fk-kbd) .krow{flex-wrap:wrap;justify-content:center;gap:14px}
+.stage.gaze-access .writing-main .kbd:not(.fk-kbd) .krow{--n:4}
+.stage.gaze-access .writing-main .krow:has(>.key:nth-child(5)){--n:5}.stage.gaze-access .writing-main .krow:has(>.key:nth-child(6)){--n:6}.stage.gaze-access .writing-main .krow:has(>.key:nth-child(7)){--n:7}.stage.gaze-access .writing-main .krow:has(>.key:nth-child(8)){--n:8}
+.stage.gaze-access .writing-main .kbd:not(.fk-kbd) .key{--gk:clamp(min(88px,11.5vh),min(calc((100cqw - (var(--n) - 1)*14px - 8px)/var(--n)),15vh),128px);width:var(--gk);min-width:var(--gk);height:var(--gk);font-size:calc(var(--gk)*.52);padding:0}
+.stage.gaze-access .task-band:has(.fk-kbd){grid-template-columns:minmax(0,1fr);padding-left:clamp(14px,3vw,48px)}
+.stage.gaze-access .task-band:has(.fk-kbd)>.task-identity{display:none}
+@supports (width:1cqw){.stage.gaze-access .fk-kbd{--fk-key:min(88px,calc((100cqw - 90px)/10.75))}}
+.stage.gaze-access .writing-main .fk-kbd .key{height:clamp(46px,8.6vh,80px);font-size:clamp(1.4rem,4.6vh,2.5rem)}
+body.gaze-resting .stage-main,body.gaze-resting .controls{opacity:.72}
+.dwell-fill[hidden]{display:none}
+.dwell-fill{position:absolute;inset:0;border-radius:inherit;background:var(--dwell-fill,#c47c06);opacity:.38;clip-path:inset(0 100% 0 0);pointer-events:none;z-index:4}
+.fill-host{position:relative}
 </style>
 
 <link rel="manifest" href="manifest.webmanifest">
@@ -937,8 +967,16 @@ const ACCESS_DEFAULTS = {
   mode: "direct",          // direct | dwell | dwellswitch | auto | step1 | step2
   dwell: 1.0, postSelect: 1.0,
   interval: 2.0, firstExtra: 1.0, cycles: 2, minPress: 0, lockout: 0.3, autoSelect: 2.5,
-  key1: " ", key2: "Enter", clickAsSwitch: false, cueAudio: true,
+  key1: " ", key2: "Enter", clickAsSwitch: false, cueAudio: false,
+  // 45.4 gaze access: tolerance when the gaze leaves a cell, own dwell time for the control buttons (0 = same), rest cell.
+  dwellGrace: 0.2, dwellCtl: 0, restCell: null, restPos: "br", restSize: "m", fillColor: "amber", frame: null, fill: null,
 };
+// Colours of the time indicator, taken from the palette of the application.
+const FILL_COLORS = [["amber", "Ambre", "#c47c06"], ["teal", "Verd blavós", "#17676b"], ["blue", "Blau", "#0a6c8f"], ["green", "Verd", "#24674e"], ["coral", "Corall", "#cd6048"], ["slate", "Gris", "#536a6d"]];
+const fillColor = k => (FILL_COLORS.find(c => c[0] === k) || FILL_COLORS[0])[2];
+const REST_POSITIONS = [["tl", "A dalt a l'esquerra"], ["tr", "A dalt a la dreta"], ["l", "Al mig a l'esquerra"], ["r", "Al mig a la dreta"], ["bl", "A baix a l'esquerra"], ["br", "A baix a la dreta"]];
+const REST_SIZES = [["s", "Petita"], ["m", "Mitjana"], ["l", "Gran"]];
+const gazeMode = m => m === "dwell" || m === "dwellswitch";
 const MODE_NAMES = {
   direct: "Selecció directa (pantalla tàctil, ratolí, o lector ocular que fa clic)",
   dwell: "Lector ocular amb temps de fixació",
@@ -950,8 +988,20 @@ const MODE_NAMES = {
 const Access = {
   cfg: { ...ACCESS_DEFAULTS }, root: null, entries: [], level: null, idx: -1, cycle: 0,
   timer: null, locked: false, suspended: false, focusedEl: null, stopped: false, onCue: null, stats: { sels: 0, cycles: 0 },
-  keyDownAt: 0, lastPress: 0, dwellT: null, dwellEl: null,
-  setConfig(c) { this.cfg = { ...ACCESS_DEFAULTS, ...c }; },
+  keyDownAt: 0, lastPress: 0, dwellT: null, dwellEl: null, dwellOut: 0, hoverEl: null, resting: false, onEarly: null, onRest: null,
+  setConfig(c) { this.cfg = { ...ACCESS_DEFAULTS, ...c }; this.setRest(false); document.documentElement.style.setProperty("--dwell-fill", fillColor(this.cfg.fillColor)); },
+  // Time indicator while scanning: a layer grows from left to right over the focused element (or group) and is complete when the time ends.
+  scanFill(entry, ms) {
+    this.clearScanFill(); if (!entry || !(ms > 0) || !this.showFill()) return;
+    const hosts = entry.group ? (entry.box ? [entry.box] : entry.group.map(x => x.box).filter(Boolean)) : [entry];
+    for (const host of hosts) {
+      const f = h("span", { class: "dwell-fill scan" }); host.classList.add("fill-host"); host.append(f);
+      f.animate([{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: ms, easing: "linear", fill: "forwards" });
+    }
+  },
+  showFrame() { return this.cfg.frame ?? this.cfg.mode !== "dwell"; },
+  showFill() { return this.cfg.fill ?? this.cfg.mode === "dwell"; },
+  clearScanFill() { document.querySelectorAll(".dwell-fill.scan").forEach(f => { f.parentElement?.classList.remove("fill-host"); f.remove(); }); },
   isScan() { return ["auto", "step1", "step2"].includes(this.cfg.mode); },
   // Build the scan order: ungrouped items one by one, then each data-group as one entry.
   bind(root, opts = {}) {
@@ -975,6 +1025,7 @@ const Access = {
       list.push(e);
     }
     for (const e of els) this.wire(e);
+    root.querySelectorAll("[data-rest]").forEach(e => this.wire(e)); // the rest cell is not a selectable element
     this.level = null; this.idx = -1; this.cycle = 0; this.stopped = false;
     if (this.isScan()) this.startScan(opts.delay || 0);
   },
@@ -984,51 +1035,94 @@ const Access = {
     e.addEventListener("click", ev => {
       if (this.isScan() && this.cfg.clickAsSwitch) return; // handled as a switch press
       if (this.cfg.mode === "dwell") { ev.preventDefault(); return; } // dwell decides
-      ev.preventDefault(); this.select(e);
+      ev.preventDefault();
+      if (e.hasAttribute("data-rest")) { this.toggleRest(); return; }
+      if (this.resting) return;
+      this.select(e);
     });
     e.addEventListener("pointerenter", () => {
-      if (this.cfg.mode === "dwell" || this.cfg.mode === "dwellswitch") this.setFocus(e);
+      this.hoverEl = e;
+      if (this.resting && !e.hasAttribute("data-rest")) return;
+      if (gazeMode(this.cfg.mode)) this.setFocus(e);
       if (this.cfg.mode === "dwell") this.startDwell(e);
     });
-    e.addEventListener("pointerleave", () => { if (this.dwellEl === e) this.cancelDwell(); });
+    e.addEventListener("pointerleave", () => { if (this.hoverEl === e) this.hoverEl = null; if (this.dwellEl === e) this.leaveDwell(); });
+  },
+  // When selection becomes possible again, an element that is already under the gaze starts its dwell.
+  rearm() {
+    const e = this.hoverEl, m = this.cfg.mode;
+    if (!e || !gazeMode(m) || !e.isConnected || !this.root || !this.root.contains(e) || e.disabled || e.classList.contains("dim")) return;
+    if (this.resting && !e.hasAttribute("data-rest")) return;
+    this.setFocus(e); if (m === "dwell" && this.dwellEl !== e) this.startDwell(e);
+  },
+  // Short time without selections when a new screen appears, then rearm.
+  settle(ms) {
+    clearTimeout(this.lockTimer);
+    if (!(ms > 0)) { this.locked = false; this.rearm(); return; }
+    this.locked = true; this.lockTimer = setTimeout(() => { this.locked = false; this.rearm(); }, ms);
+  },
+  // ---- rest cell (gaze access): dwelling on it pauses gaze selection until it is dwelt on again ----
+  setRest(on) {
+    this.resting = !!on; this.cancelDwell();
+    document.body.classList.toggle("gaze-resting", this.resting);
+    document.querySelectorAll("[data-rest]").forEach(c => { c.classList.toggle("on", this.resting); c.setAttribute("aria-pressed", this.resting ? "true" : "false"); const l = c.querySelector(".rest-label"); if (l) l.textContent = this.resting ? "Continuar" : "Descans"; });
+    if (this.resting && this.focusedEl && !this.focusedEl.hasAttribute("data-rest")) { this.focusedEl.classList.remove("focused"); this.focusedEl = null; }
+  },
+  toggleRest() {
+    this.setRest(!this.resting); Tone.play(this.resting ? "pause" : "resume");
+    if (this.onRest) this.onRest(this.resting);
   },
   clear() {
     this.scanEpoch=(this.scanEpoch||0)+1; clearTimeout(this.timer); this.timer = null; this.cancelDwell();
     if (this.focusedEl) this.focusedEl.classList.remove("focused");
     document.querySelectorAll(".group-focused").forEach(x => x.classList.remove("group-focused"));
-    this.focusedEl = null; this.root = null; this.entries = []; this.suspended=false;this.pendingWhich=0;
+    this.clearScanFill();
+    this.focusedEl = null; this.root = null; this.entries = []; this.suspended=false;this.pendingWhich=0;this.onEarly=null;
   },
   resumePresentation() {
     if(!this.suspended)return;
     this.suspended=false;
     if(this.isScan())this.startScan(Math.max((this.cfg.interval||2)*1000,Feedback.gapMs()));
+    this.rearm();
   },
   setFocus(e, isGroup) {
-    if(this.suspended)return;
+    if(this.suspended&&!(e&&!isGroup&&e.hasAttribute("data-rest")))return;
+    this.clearScanFill();
     document.querySelectorAll(".group-focused").forEach(x => x.classList.remove("group-focused"));
     if (this.focusedEl) this.focusedEl.classList.remove("focused");
     this.focusedEl = null;
     if (!e) return;
-    if (isGroup) { const lead = e.lead || e.group[0]; TaskLayout.keepVisible(e.box || lead); (e.box ? [e.box] : e.group.map(x => x.box).filter(Boolean)).forEach(b => b.classList.add("group-focused")); if (this.cfg.cueAudio && this.onCue && lead.dataset.groupcue) return this.onCue(lead.dataset.groupcue); return; }
-    this.focusedEl = e; e.classList.add("focused"); TaskLayout.keepVisible(e);
+    if (isGroup) { const lead = e.lead || e.group[0]; TaskLayout.keepVisible(e.box || lead); if (this.showFrame()) (e.box ? [e.box] : e.group.map(x => x.box).filter(Boolean)).forEach(b => b.classList.add("group-focused")); if (this.cfg.cueAudio && this.onCue && lead.dataset.groupcue) return this.onCue(lead.dataset.groupcue); return; }
+    this.focusedEl = e; if (this.showFrame()) e.classList.add("focused"); TaskLayout.keepVisible(e);
     if (this.cfg.cueAudio && this.onCue && e.dataset.cue) return this.onCue(e.dataset.cue);
   },
   current() { const list = this.level ? this.level.group : this.entries; return list[this.idx]; },
   list() { return this.level ? this.level.group : this.entries; },
   // ---- dwell ----
   startDwell(e) {
-    this.cancelDwell(); if (this.locked || this.suspended) return;
-    this.dwellEl = e; const t0 = performance.now(), dur = this.cfg.dwell * 1000;
-    const ring = h("span", { class: "dwell-ring" }); e.append(ring);
+    const rest = e.hasAttribute("data-rest");
+    if (this.dwellEl === e) { this.dwellOut = 0; return; } // the gaze came back within the tolerance
+    this.cancelDwell(); if (!rest && (this.locked || this.suspended || this.resting || this.cellLocked(e))) return;
+    this.dwellEl = e; this.dwellOut = 0;
+    // Only the time spent inside the cell counts; the control buttons can have their own dwell time.
+    const dur = ((e.classList.contains("ctl") && this.cfg.dwellCtl) || this.cfg.dwell) * 1000, grace = (this.cfg.dwellGrace || 0) * 1000;
+    let acc = 0, last = performance.now();
+    const ring = h("span", { class: "dwell-fill", hidden: !this.showFill() }); e.append(ring);
     const step = () => {
       if (this.dwellEl !== e) { ring.remove(); return; }
-      const p = Math.min(1, (performance.now() - t0) / dur); ring.style.setProperty("--p", p);
-      if (p >= 1) { ring.remove(); this.dwellEl = null; this.select(e); return; }
+      const now = performance.now();
+      if (this.dwellOut) { if (now - this.dwellOut > grace) { this.cancelDwell(); return; } }
+      else acc += now - last;
+      last = now;
+      const p = Math.min(1, acc / dur); ring.style.setProperty("--p", p); ring.style.clipPath = "inset(0 " + (100 - p * 100) + "% 0 0)";
+      if (p >= 1) { ring.remove(); this.dwellEl = null; this.dwellT = null; if (rest) this.toggleRest(); else this.select(e); return; }
       this.dwellT = requestAnimationFrame(step);
     };
     this.dwellT = requestAnimationFrame(step);
   },
-  cancelDwell() { if (this.dwellT) cancelAnimationFrame(this.dwellT); this.dwellT = null; if (this.dwellEl) this.dwellEl.querySelectorAll(".dwell-ring").forEach(r => r.remove()); this.dwellEl = null; },
+  // The gaze left the cell: keep the progress for the tolerance time (dwellGrace), then cancel.
+  leaveDwell() { if (this.cfg.dwellGrace > 0) this.dwellOut = performance.now(); else this.cancelDwell(); },
+  cancelDwell() { if (this.dwellT) cancelAnimationFrame(this.dwellT); this.dwellT = null; if (this.dwellEl) this.dwellEl.querySelectorAll(".dwell-fill").forEach(r => r.remove()); this.dwellEl = null; this.dwellOut = 0; },
   // ---- scanning ----
   startScan(delay) {
     clearTimeout(this.timer); this.stopped = false; this.level = null; this.idx = -1; this.cycle = 0;
@@ -1050,6 +1144,7 @@ const Access = {
     const extra = this.idx === 0 ? this.cfg.firstExtra * 1000 : 0;
     const mode=this.cfg.mode;
     if(mode==="auto"||mode==="step1"){
+      this.scanFill(cur,(mode==="auto"?this.cfg.interval:this.cfg.autoSelect)*1000+extra);
       Promise.resolve(cue).then(()=>{
         if(this.scanEpoch!==epoch||this.root!==root||this.level!==level||this.idx!==index||this.stopped)return;
         const base=(mode==="auto"?this.cfg.interval:this.cfg.autoSelect)*1000+extra;
@@ -1076,10 +1171,16 @@ const Access = {
   },
   press(which) { // which: 1 or 2
     const now = performance.now();
-    if (now - this.lastPress < this.cfg.lockout * 1000 || this.locked || this.suspended) return;
-    this.lastPress = now;
+    if (now - this.lastPress < this.cfg.lockout * 1000) return;
     const m = this.cfg.mode;
-    if (m === "dwellswitch") { if (this.focusedEl) this.select(this.focusedEl); return; }
+    // Gaze to focus and switch to select: the switch also turns the rest cell on and off.
+    if (m === "dwellswitch" && this.focusedEl && this.focusedEl.hasAttribute("data-rest")) { this.lastPress = now; this.toggleRest(); return; }
+    if (this.resting) return;
+    // While the task is being presented, a switch press goes to the task (answer the option being named, or skip the narration).
+    if (this.suspended && this.onEarly && !this.locked) { this.lastPress = now; this.onEarly(which); return; }
+    if (this.locked || this.suspended) return;
+    this.lastPress = now;
+    if (m === "dwellswitch") { if (this.focusedEl && !this.cellLocked(this.focusedEl)) this.select(this.focusedEl); return; }
     if (m === "auto") {
       if (this.stopped || this.idx < 0) { this.stopped = false; this.idx = -1; this.cycle = 0; this.advance(true); return; }
       this.choose(); return;
@@ -1090,14 +1191,22 @@ const Access = {
       else if (this.idx >= 0) this.choose();
     }
   },
+  cellLocked(e) { return this.lockEl === e && performance.now() < this.lockElUntil; },
   select(e) {
-    if (this.locked || this.suspended || !e || e.disabled) return;
+    if (this.locked || this.suspended || this.resting || !e || e.disabled || this.cellLocked(e)) return;
     this.stats.sels++;
-    this.cancelDwell(); clearTimeout(this.timer);
-    this.locked = true;
+    this.cancelDwell(); clearTimeout(this.timer); this.clearScanFill();
     const wait = Math.max(150, this.cfg.postSelect * 1000);
     clearTimeout(this.lockTimer);
-    this.lockTimer = setTimeout(() => { this.locked = false; }, this.cfg.mode === "direct" ? Math.min(wait, 400) : wait);
+    if (gazeMode(this.cfg.mode)) {
+      // The other cells can be selected at once; if the gaze stays on this one, its dwell starts again when the pause ends.
+      this.lockEl = e; this.lockElUntil = performance.now() + wait;
+      clearTimeout(this.cellTimer);
+      this.cellTimer = setTimeout(() => { if (this.cfg.mode === "dwell" && this.hoverEl === e && this.root && this.root.contains(e) && this.dwellEl !== e) this.startDwell(e); }, wait + 20);
+    } else {
+      this.locked = true;
+      this.lockTimer = setTimeout(() => { this.locked = false; }, this.cfg.mode === "direct" ? Math.min(wait, 400) : wait);
+    }
     const act = e._act; if (act) act(e);
   },
   // After a selection that keeps the same screen (keyboards), restart scanning from the top.
@@ -1193,6 +1302,14 @@ function stageShell() {
   const main = h("div", { class: "stage-main", id: "sm" });
   const stage = h("div", { class: "stage", role: "main" }, main, ctl);
   return { stage, main, ctl };
+}
+// Rest cell for gaze access (45.4). Position and size are chosen by the adult in the Access tab.
+function restCell(p) {
+  const a = p.access || {};
+  if (!(a.restCell ?? true) || !gazeMode(a.mode)) return null;
+  const pos = REST_POSITIONS.some(x => x[0] === a.restPos) ? a.restPos : "br", size = REST_SIZES.some(x => x[0] === a.restSize) ? a.restSize : "m";
+  return h("button", { class: "rest-cell rest-" + pos + " rest-size-" + size, type: "button", "data-rest": "", "data-pos": pos, "data-size": size, "aria-pressed": "false", "aria-label": "Cel·la de descans: atura o reprèn la selecció amb la mirada" },
+    h("span", { class: "rest-icon rest-icon-off", "aria-hidden": "true" }, icon("pause")), h("span", { class: "rest-icon rest-icon-on", "aria-hidden": "true" }, icon("play")), h("span", { class: "rest-label" }, "Descans"));
 }
 function mountStage(nodes) {
   const app = $("#app"); app.replaceChildren();
@@ -1520,11 +1637,11 @@ function runChoice(it) {
       const w = h("div", { class: "stim-word", "data-groupbox": "word", lang: "ca" });
       it.stimulusWord.g.forEach((g, i) => {
         const span = h(it.s === 2 ? "button" : "span", { class: "g" + (it.s === 2 ? " tile-letter" : ""), "data-gi": i }, showG(g));
-        if (it.s === 2) { span.setAttribute("data-sel", ""); span.setAttribute("data-group", "word"); span.style.cssText = "border:0;background:none;font:inherit;cursor:pointer;color:inherit"; span._act = () => { Voice.stop(); Voice.playRec("so:" + g); span.classList.add("lit"); setTimeout(() => span.classList.remove("lit"), 700); Access.restartAfter(); }; }
+        if (it.s === 2) { span.setAttribute("data-sel", ""); span.setAttribute("data-group", "word"); span.style.cssText = "border:0;background:none;font:inherit;cursor:pointer;color:inherit"; span._act = () => { skip(); Voice.stop(); Voice.playRec("so:" + g); span.classList.add("lit"); setTimeout(() => span.classList.remove("lit"), 700); Access.restartAfter(); }; }
         w.append(span);
       });
       const stim = h("div", { class: "stimulus" }, w);
-      if (it.s === 1) { const b = h("button", { class: "ctl", "data-sel": "", "data-cue": "Escolta la paraula" }, h("span", { class: "i" }, "🔊"), "Escolta-la"); b._act = () => { Voice.say(it.stimulusWord.word, { rate: 0.7 }); listens++; }; stim.append(b); }
+      if (it.s === 1) { const b = h("button", { class: "ctl", "data-sel": "", "data-cue": "Escolta la paraula" }, h("span", { class: "i" }, "🔊"), "Escolta-la"); b._act = () => { skip(); Voice.say(it.stimulusWord.word, { rate: 0.7 }); listens++; }; stim.append(b); }
       nodes.push(stim);
     }
     if (it.stimulusPics) nodes.push(h("div", { class: "stimulus" }, ...it.stimulusPics.map(w => hasPic(w) ? h("div", { class: "stim-pic", "aria-label": w }, pic(w)) : null)));
@@ -1568,12 +1685,13 @@ function runChoice(it) {
     function fkType(text, source, composing = false) {
       text = FullKeyboard.clean(text);
       if (done || S.paused || text === fullText) return false;
-      fkSet(text, composing); schedule(); return true;
+      skip(); fkSet(text, composing); schedule(); return true;
     }
     function fkFromInput(composing) { if (fkInput && !fkType(fkInput.value, "teclat-dispositiu", composing) && !composing && fkInput.value !== fullText) fkInput.value = fullText; }
     function fkDone() { if (fullText) choose(fullText, null); }
     function fkSwitch() {
       if (done) return;
+      skip();
       full = !full; FullKeyboard.set(p, fkTpl, full); fullText = "";
       fkRender(); Access.refresh();
       if (fkInput) fkInput.focus({ preventScroll: true });
@@ -1607,26 +1725,44 @@ function runChoice(it) {
       }
     };
     let supportBusy=false;
+    // 45.4: unless the adult asks to wait, any learner action during the presentation interrupts it and is carried out.
+    const waitAll=p.pres.waitPresentation===true,shown=Date.now();
+    let presenting=false,named=null,namedCount=0,early=null,restAt=0,restMs=0;
+    function skip(){
+      if(!presenting)return;
+      presenting=false;presentationRun++;Voice.stop();LetterHighlights.clear();supportBusy=false;initialPresentation=false;named=null;
+      early={heard:namedCount,after:Date.now()-shown};t0=Date.now();
+      Access.onEarly=null;Access.resumePresentation();schedule();
+    }
+    // Switch press during the presentation: it selects the option being named; otherwise it skips the narration and scanning starts.
+    function earlyPress(which){
+      if(!presenting||done||S!==presentationSession||S.ended||S.paused)return;
+      const t=named,m=p.access.mode;
+      if(t&&!(m==='step2'&&which===1)){Access.stats.sels++;t._act();return;}
+      skip();clearTimeout(Access.timer);Access.advance(m==='auto');
+    }
+    const restInfo=()=>({early:early||undefined,waitPresentation:waitAll||undefined,restMs:restMs+(restAt?Date.now()-restAt:0)||undefined});
+    Access.onRest=on=>{if(done||S!==presentationSession)return;if(on)restAt=Date.now();else if(restAt){restMs+=Date.now()-restAt;restAt=0;}};
     const schedule = () => {
       clearTimeout(timer);
       if(done||TaskSupport.mode(p)==='manual'||(TaskSupport.mode(p)==='auto'&&help>=4))return;
       timer = setTimeout(async () => {
         if(done||S!==presentationSession||S.ended)return;
-        if(S.paused||supportBusy)return schedule();
+        if(S.paused||supportBusy||Access.resting)return schedule();
         supportBusy=true;
         try{if(TaskSupport.mode(p)==='repeat'){GuideMotion.cue(4);await say();}else await applyHelp(help+1);}
         finally{supportBusy=false;schedule();}
       }, TaskSupport.delay(p, fullUI() ? (fkOwn ? 2 : 1.6) : 1));
     };
-    S.onListen=async()=>{if(done||supportBusy)return;clearTimeout(timer);supportBusy=true;listens++;try{GuideMotion.cue(4);await say();}finally{supportBusy=false;schedule();}};
-    S.onHelp=async()=>{if(done||supportBusy)return;clearTimeout(timer);supportBusy=true;try{await applyHelp(Math.max(2,Math.min(4,help+1)));}finally{supportBusy=false;schedule();}};
+    S.onListen=async()=>{skip();if(done||supportBusy)return;clearTimeout(timer);supportBusy=true;listens++;try{GuideMotion.cue(4);await say();}finally{supportBusy=false;schedule();}};
+    S.onHelp=async()=>{skip();if(done||supportBusy)return;clearTimeout(timer);supportBusy=true;try{await applyHelp(Math.max(2,Math.min(4,help+1)));}finally{supportBusy=false;schedule();}};
     const finish = ok => {
       done = true; clearTimeout(timer); fkStop?.();
       if (fkTpl) rec.input = rec.input || fkMode();
       Object.assign(rec, {
         answer: firstErr ?? firstAnswer ?? it.correct, ok, indep: ok && help === 0 && (it.s == null || it.s === 0),
         help: "A" + help, err: firstErr != null ? (it.tpl === "T8" ? "ERR-LLETRA" : it.tpl === "T9" ? errorCode(it.correct, firstErr) : "ERR-" + it.tpl) : null,
-        rt: Date.now() - t0, listens, sels: Access.stats.sels, cycles: Access.stats.cycles, helpRequested: S.helpReq || undefined,
+        rt: Date.now() - t0, ...restInfo(), listens, sels: Access.stats.sels, cycles: Access.stats.cycles, helpRequested: S.helpReq || undefined,
         errored: errors > 0,
       });
       S.helpReq = false;
@@ -1641,6 +1777,7 @@ function runChoice(it) {
     };
     async function choose(v, t) {
       if (done) return;
+      skip();
       // A typed answer is the letter as written; another letter with the same sound also counts (as in LECAA CAST).
       const exact = t ? v === it.correct : v === showG(it.correct) || v === it.correct;
       const sameSound = !t && !exact && FullKeyboard.sameSound(v, it.correct);
@@ -1666,13 +1803,16 @@ function runChoice(it) {
     S.abortTrial = () => { fkStop?.(); if (!done) { done = true; clearTimeout(timer); resolve(null); } };
     const presentationSession=S;
     let initialPresentation=true,presentationRun=0;
-    S.pauseTrial=()=>{clearTimeout(timer);presentationRun++;supportBusy=false;};
-    S.resumeTrial=()=>{if(initialPresentation){Access.suspended=true;present();}else schedule();};
-    bindStage(undefined,{suspend:true});
+    S.pauseTrial=()=>{clearTimeout(timer);presentationRun++;supportBusy=false;presenting=false;named=null;};
+    S.resumeTrial=()=>{if(initialPresentation){Access.suspended=waitAll||Access.isScan();present();}else schedule();};
+    // With scanning, the presentation itself is the scan until it ends or a switch press interrupts it.
+    bindStage(undefined,{suspend:waitAll||Access.isScan()});
     async function present(){
-      const version=++presentationRun;
+      const version=++presentationRun;named=null;namedCount=0;
       const current=()=>!done&&S===presentationSession&&!S.ended&&!S.paused&&version===presentationRun;
-      Access.locked=true;supportBusy=true;
+      supportBusy=true;
+      if(waitAll){presenting=false;Access.locked=true;}
+      else{presenting=true;Access.onEarly=earlyPress;Access.settle(p.access.mode==='dwell'?Math.max(300,(p.access.postSelect||1)*1000):0);if(fkInput)fkInput.focus({preventScroll:true});}
       try{
         await say();if(!current())return;
         if(it.s===3&&it.stimulusWord){
@@ -1684,15 +1824,15 @@ function runChoice(it) {
         if(it.nameOptions&&await Voice.waitBetween()){
           if(!current())return;
           for(const tt of tiles){
-            if(!current())return;tt.classList.add('hint');
-            try{await Voice.say(tt.dataset.cue||tt.dataset.v);}finally{tt.classList.remove('hint');}
+            if(!current())return;tt.classList.add('hint');named=tt;namedCount++;
+            try{await Voice.say(tt.dataset.cue||tt.dataset.v);}finally{tt.classList.remove('hint');if(named===tt)named=null;}
             if(!current())return;
             if(tt!==tiles.at(-1)&&!(await Voice.waitBetween()))return;
           }
         }
         if(!current())return;
-        initialPresentation=false;t0=Date.now();Access.resumePresentation();if(fkInput)fkInput.focus({preventScroll:true});schedule();
-      }finally{if(version===presentationRun){supportBusy=false;Access.locked=false;}}
+        initialPresentation=false;presenting=false;Access.onEarly=null;t0=Date.now();if(waitAll)Access.settle(0);Access.resumePresentation();if(fkInput)fkInput.focus({preventScroll:true});schedule();
+      }finally{if(version===presentationRun){supportBusy=false;if(waitAll)Access.settle(0);}}
     }
     present();
   });
@@ -1716,13 +1856,14 @@ function runBuild(it) {
     const row1 = h("div", { class: "krow", "data-groupbox": "k1" }), row2 = h("div", { class: "krow", "data-groupbox": "k2" });
     let keys = it.keys.slice();
     const drawKeys = () => {
-      row1.replaceChildren(...keys.map(g => { const b = h("button", { class: "key", "data-sel": "", "data-group": keys.length > 4 ? "k1" : null, "data-v": g, "aria-label": "lletra" }, showG(g)); b._act = () => { if (full) { fkType(fullText + showG(g)); Access.restartAfter(); return; } typed.push(g); drawSlots(); schedule(); Access.restartAfter(); }; return b; }));
+      row1.replaceChildren(...keys.map(g => { const b = h("button", { class: "key", "data-sel": "", "data-group": keys.length > 4 ? "k1" : null, "data-v": g, "aria-label": "lletra" }, showG(g)); b._act = () => { skip(); if (full) { fkType(fullText + showG(g)); Access.restartAfter(); return; } typed.push(g); drawSlots(); schedule(); Access.restartAfter(); }; return b; }));
     };
     drawKeys();
     const fn = (label, act, cue) => { const b = h("button", { class: "key fn", "data-sel": "", "data-group": "k2", "data-cue": cue || label }, label); b._act = act; return b; };
     row2.append(
-      fn("⌫ Esborra", () => { if (full) fkType(fullText.slice(0, -1)); else { typed.pop(); drawSlots(); schedule(); } Access.restartAfter(); }, "Esborra"),
+      fn("⌫ Esborra", () => { skip(); if (full) fkType(fullText.slice(0, -1)); else { typed.pop(); drawSlots(); schedule(); } Access.restartAfter(); }, "Esborra"),
       fn("👂 El que he escrit", async () => {
+        skip();
         if(done||(supportBusy&&typedReadingToken===null))return;
         clearTimeout(timer);supportBusy=true;
         const playback=lightLetters({g:typed.slice()},true,[...slots.children].slice(0,typed.length));
@@ -1750,11 +1891,12 @@ function runBuild(it) {
     function fkType(text, composing = false) {
       text = FullKeyboard.clean(text);
       if (done || S.paused || text === fullText) return false;
-      fkSet(text, composing); schedule(); return true;
+      skip(); fkSet(text, composing); schedule(); return true;
     }
     function fkFromInput(composing) { if (fkInput && !fkType(fkInput.value, composing) && !composing && fkInput.value !== fullText) fkInput.value = fullText; }
     function fkSwitch() {
       if (done) return;
+      skip();
       full = !full; FullKeyboard.set(p, "T11", full);
       if (full) fkSet(FullKeyboard.clean(typed.map(showG).join(""))); else fullText = "";
       fkRender(); Access.refresh();
@@ -1780,24 +1922,43 @@ function runBuild(it) {
       if (lvl === 4) { const m = h("div", { class: "stim-word" }, target.word); slots.before(m); await Voice.say(["Mira com s'escriu.", target.word]); await sleep(3000); m.remove(); }
     };
     let supportBusy=false;
+    // 45.4: unless the adult asks to wait, any learner action during the presentation interrupts it and is carried out.
+    const waitAll=p.pres.waitPresentation===true,shown=Date.now();
+    let presenting=false,named=null,namedCount=0,early=null,restAt=0,restMs=0;
+    function skip(){
+      if(!presenting)return;
+      presenting=false;presentationRun++;Voice.stop();LetterHighlights.clear();supportBusy=false;initialPresentation=false;named=null;
+      early={heard:namedCount,after:Date.now()-shown};t0=Date.now();
+      Access.onEarly=null;Access.resumePresentation();schedule();
+    }
+    // Switch press during the presentation: it selects the option being named; otherwise it skips the narration and scanning starts.
+    function earlyPress(which){
+      if(!presenting||done||S!==presentationSession||S.ended||S.paused)return;
+      const t=named,m=p.access.mode;
+      if(t&&!(m==='step2'&&which===1)){Access.stats.sels++;t._act();return;}
+      skip();clearTimeout(Access.timer);Access.advance(m==='auto');
+    }
+    const restInfo=()=>({early:early||undefined,waitPresentation:waitAll||undefined,restMs:restMs+(restAt?Date.now()-restAt:0)||undefined});
+    Access.onRest=on=>{if(done||S!==presentationSession)return;if(on)restAt=Date.now();else if(restAt){restMs+=Date.now()-restAt;restAt=0;}};
     const schedule=()=>{
       clearTimeout(timer);
       if(done||TaskSupport.mode(p)==='manual'||(TaskSupport.mode(p)==='auto'&&help>=4))return;
       timer=setTimeout(async()=>{
-        if(done||S!==presentationSession||S.ended)return;if(S.paused||supportBusy)return schedule();supportBusy=true;
+        if(done||S!==presentationSession||S.ended)return;if(S.paused||supportBusy||Access.resting)return schedule();supportBusy=true;
         try{if(TaskSupport.mode(p)==='repeat'){GuideMotion.cue(4);await say();}else await applyHelp(help+1);}
         finally{supportBusy=false;schedule();}
       },TaskSupport.delay(p,fullUI()&&fkOwn?2:1.6));
     };
-    S.onListen=async()=>{if(done||supportBusy)return;clearTimeout(timer);supportBusy=true;listens++;try{GuideMotion.cue(4);await say();}finally{supportBusy=false;schedule();}};
-    S.onHelp=async()=>{if(done||supportBusy)return;clearTimeout(timer);supportBusy=true;try{await applyHelp(Math.max(2,Math.min(4,help+1)));}finally{supportBusy=false;schedule();}};
+    S.onListen=async()=>{skip();if(done||supportBusy)return;clearTimeout(timer);supportBusy=true;listens++;try{GuideMotion.cue(4);await say();}finally{supportBusy=false;schedule();}};
+    S.onHelp=async()=>{skip();if(done||supportBusy)return;clearTimeout(timer);supportBusy=true;try{await applyHelp(Math.max(2,Math.min(4,help+1)));}finally{supportBusy=false;schedule();}};
     async function check() {
       if (done) return;
+      skip();
       const ok = full ? fullText === target.word : typed.join("|") === target.g.join("|");
       if (inputMode === null) inputMode = fkMode();
       if (ok) {
         done = true; clearTimeout(timer); fkStop?.();
-        Object.assign(rec, { input: inputMode, answer: typed.map(showG).join(""), ok: errors === 0, indep: errors === 0 && help === 0, help: "A" + help, err: firstErr !== null ? "ERR-ESCR" : null, rt: Date.now() - t0, listens, sels: Access.stats.sels, cycles: Access.stats.cycles, helpRequested: S.helpReq || undefined, errored: errors > 0, typedFirst: firstErr });
+        Object.assign(rec, { input: inputMode, answer: typed.map(showG).join(""), ok: errors === 0, indep: errors === 0 && help === 0, help: "A" + help, err: firstErr !== null ? "ERR-ESCR" : null, rt: Date.now() - t0, ...restInfo(), listens, sels: Access.stats.sels, cycles: Access.stats.cycles, helpRequested: S.helpReq || undefined, errored: errors > 0, typedFirst: firstErr });
         S.helpReq=false; p.log.push(rec); S.trials.push(rec); const session=p.sessions.find(x=>x.id===S.sid);if(session)session.trials=S.trials.length; Store.save();
         Tone.play("ok"); slots.classList.add("right");
         await Voice.feedback(["Molt bé!", target.word]); await sleep(Math.max(300, Feedback.gapMs())); resolve(rec);
@@ -1817,14 +1978,16 @@ function runBuild(it) {
     S.abortTrial = () => { fkStop?.(); if (!done) { done = true; clearTimeout(timer); resolve(null); } };
     const presentationSession=S;
     let initialPresentation=true,presentationRun=0;
-    S.pauseTrial=()=>{clearTimeout(timer);presentationRun++;supportBusy=false;};
-    S.resumeTrial=()=>{if(initialPresentation){Access.suspended=true;present();}else schedule();};
-    bindStage(c => Voice.say(c, { volume: 0.7 }),{suspend:true});
+    S.pauseTrial=()=>{clearTimeout(timer);presentationRun++;supportBusy=false;presenting=false;};
+    S.resumeTrial=()=>{if(initialPresentation){Access.suspended=waitAll||Access.isScan();present();}else schedule();};
+    bindStage(c => Voice.say(c, { volume: 0.7 }),{suspend:waitAll||Access.isScan()});
     async function present(){
       const version=++presentationRun;supportBusy=true;
+      if(waitAll)presenting=false;
+      else{presenting=true;Access.onEarly=earlyPress;Access.settle(p.access.mode==='dwell'?Math.max(300,(p.access.postSelect||1)*1000):0);if(fkInput)fkInput.focus({preventScroll:true});}
       try{await say();}finally{
         if(version===presentationRun){supportBusy=false;
-          if(!done&&S===presentationSession&&!S.ended&&!S.paused){initialPresentation=false;t0=Date.now();Access.resumePresentation();if(fkInput)fkInput.focus({preventScroll:true});schedule();}
+          if(!done&&S===presentationSession&&!S.ended&&!S.paused){initialPresentation=false;presenting=false;Access.onEarly=null;t0=Date.now();Access.resumePresentation();if(fkInput)fkInput.focus({preventScroll:true});schedule();}
         }
       }
     }
@@ -2162,9 +2325,29 @@ function accessView(p, rerender) {
   const keyName = k => k === " " ? "Espai" : k;
   const keyInput = (k) => { const b = h("button", { class: "btn ghost small", type: "button" }, keyName(a[k])); b.onclick = () => { b.textContent = "Prem el commutador…"; const f = ev => { ev.preventDefault(); ev.stopPropagation(); document.removeEventListener("keydown", f, true); set(k, ev.key, k === "key1" ? "tecla commutador 1" : "tecla commutador 2"); b.textContent = keyName(ev.key); }; document.addEventListener("keydown", f, true); }; return b; };
   const parts = [
-    field("Com accedeix l'alumne", sel(m, Object.entries(MODE_NAMES), v => { set("mode", v, "mode"); rerender(); })),
+    field("Com accedeix l'alumne", sel(m, Object.entries(MODE_NAMES), v => { set("mode", v, "mode"); a.frame = null; a.fill = null; if (gazeMode(v)) a.restCell = null; rerender(); })),
   ];
+  // Selection frame and time layer: each can be shown alone or both together; changing the access mode restores its default.
+  const timed = m === "dwell" || m === "auto" || m === "step1";
+  const frameOn = a.frame ?? m !== "dwell", fillOn = timed && (a.fill ?? m === "dwell");
   if (m === "dwell") parts.push(field("Temps de fixació (segons)", num(a.dwell, 0.3, 5, 0.1, v => set("dwell", v, "temps de fixació")), "Quant de temps ha de mirar un element perquè se seleccioni."));
+  if (m === "dwell") parts.push(field("Marge en sortir de la cel·la (segons)", num(a.dwellGrace ?? 0.2, 0, 1, 0.05, v => set("dwellGrace", v, "marge en sortir de la cel·la")), "Si la mirada surt un instant de la cel·la i hi torna dins d'aquest temps, la fixació continua on era. 0 = sense marge."));
+  if (m === "dwell") parts.push(field("Temps de fixació als botons de control (segons)", num(a.dwellCtl || 0, 0, 5, 0.1, v => set("dwellCtl", v, "temps de fixació als botons de control")), "Per a «Repetir», «Pausa», «Ajuda» i «Acabar». 0 = el mateix temps que a les respostes."));
+  if (m !== "direct") parts.push(chk("Mostrar el marc de selecció a l'element enfocat", frameOn, v => { set("frame", v, "marc de selecció"); if (!v && timed && !fillOn) set("fill", true, "capa de temps"); rerender(); }));
+  if (timed) parts.push(chk("Mostrar el temps amb una capa semitransparent que creix d'esquerra a dreta", fillOn, v => { set("fill", v, "capa de temps"); if (!v && !frameOn) set("frame", true, "marc de selecció"); rerender(); }));
+  if (m !== "direct") parts.push(h("p", { class: "muted", style: "font-size:13px;margin:0" }, "Es poden mostrar per separat o junts. Per defecte, l'encercament mostra només el marc i la mirada amb temps de fixació només la capa."));
+  if (fillOn) {
+    const swatch = h("span", { "aria-hidden": "true", style: "display:inline-block;width:72px;height:28px;border-radius:8px;border:1px solid var(--line);background:linear-gradient(90deg," + fillColor(a.fillColor) + "61 60%,#fff 60%)" });
+    parts.push(field("Color de l'indicador de temps", h("span", { class: "row", style: "gap:10px;flex-wrap:nowrap" }, sel(a.fillColor || "amber", FILL_COLORS.map(c => [c[0], c[1]]), v => { set("fillColor", v, "color de l'indicador de temps"); rerender(); }), swatch), m === "dwell" ? "Mentre l'alumne mira una cel·la, una capa semitransparent creix d'esquerra a dreta i es completa quan s'acaba el temps de fixació." : "Mentre un element està enfocat, una capa semitransparent creix d'esquerra a dreta i es completa quan s'acaba el seu temps."));
+  }
+  if (gazeMode(m)) {
+    parts.push(chk("Mostrar una cel·la de descans", a.restCell ?? true, v => { set("restCell", v, "cel·la de descans"); rerender(); }));
+    parts.push(h("p", { class: "muted", style: "font-size:13px;margin:0" }, m === "dwell" ? "Quan l'alumne fixa la mirada a la cel·la de descans, la mirada deixa de seleccionar i pot mirar la pantalla amb calma. Per continuar, torna a fixar la mirada a la cel·la." : "Quan l'alumne mira la cel·la de descans i prem el commutador, la mirada deixa d'enfocar i el commutador deixa de seleccionar. Per continuar, torna a mirar la cel·la i prem."));
+    if (a.restCell ?? true) {
+      parts.push(field("Posició de la cel·la de descans", sel(a.restPos || "br", REST_POSITIONS, v => set("restPos", v, "posició de la cel·la de descans"))));
+      parts.push(field("Mida de la cel·la de descans", sel(a.restSize || "m", REST_SIZES, v => set("restSize", v, "mida de la cel·la de descans"))));
+    }
+  }
   if (scan) {
     parts.push(field("Velocitat: segons per element", num(a.interval, 0.5, 10, 0.1, v => set("interval", v, "interval d'encercament"))));
     parts.push(field("Temps extra al primer element (segons)", num(a.firstExtra, 0, 5, 0.1, v => set("firstExtra", v, "temps extra al primer element"))));
@@ -2174,10 +2357,13 @@ function accessView(p, rerender) {
     parts.push(field("Temps sense acceptar pulsacions després d'una pulsació (segons)", num(a.lockout, 0, 3, 0.05, v => set("lockout", v, "bloqueig entre pulsacions")), "Evita pulsacions dobles."));
     parts.push(h("div", { class: "row" }, h("span", {}, "Tecla del commutador 1:"), keyInput("key1"), m === "step2" ? h("span", {}, "Commutador 2 (seleccionar):") : null, m === "step2" ? keyInput("key2") : null));
     parts.push(chk("Un clic o toc a la pantalla també compta com a commutador (clic dret = commutador 2)", a.clickAsSwitch, v => set("clickAsSwitch", v, "clic com a commutador")));
+  }
+  if (m !== "direct") {
     parts.push(chk("Pista auditiva en enfocar cada element", a.cueAudio, v => set("cueAudio", v, "pista auditiva")));
+    parts.push(h("p", { class: "muted", style: "font-size:13px;margin:0" }, "Desactivada: no es diu res fins que l'alumne selecciona. Activada: en enfocar una opció o un botó, amb l'encercament o amb la mirada, se'n diu el nom."));
   }
   if (m === "dwellswitch") parts.push(h("div", { class: "row" }, h("span", {}, "Tecla del commutador:"), keyInput("key1")));
-  if (m !== "direct") parts.push(field("Pausa després de seleccionar (segons)", num(a.postSelect, 0.2, 5, 0.1, v => set("postSelect", v, "pausa després de seleccionar")), "Temps en què no es pot tornar a seleccionar res."));
+  if (m !== "direct") parts.push(field("Pausa després de seleccionar (segons)", num(a.postSelect, 0.2, 5, 0.1, v => set("postSelect", v, "pausa després de seleccionar")), gazeMode(m) ? "Temps en què no es pot tornar a seleccionar la mateixa cel·la. Les altres cel·les es poden seleccionar de seguida." : "Temps en què no es pot tornar a seleccionar res."));
   // Try-out area
   const tryBox = h("div", { class: "card stack" }, h("h3", {}, "Prova"), h("p", { class: "muted" }, "Prova la configuració aquí abans de començar una sessió."));
   const out = h("p", { "aria-live": "polite" }, " ");
@@ -2348,7 +2534,7 @@ function avatarImage(key){
  const colors=['#e3ede5','#f4e4d1','#ffe8ba','#dde8ec','#e7e1f0','#f2deda','#e1e9d8','#dce8ed','#f4e5d5','#efdcd9'];
  return h('span',{class:'profile-emblem',style:`--avatar-bg:${colors[i]}`,'data-profile-emblem':String(i+1),'aria-hidden':'true'},h('span',{class:'svg-icon',html:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${PROFILE_EMBLEM_PATHS[i]}</svg>`}));
 }
-function footer(){const b=h('button',{type:'button'},'Crèdits');b.onclick=showCredits;return h('footer',{class:'page-footer'},h('div',{class:'stack',style:'gap:6px'},h('div',{class:'foot-note'},icon('lock'),h('span',{},'Els perfils es desen només en aquest navegador i dispositiu, també en línia. Desa una còpia des de Còpies de seguretat.')),h('small',{class:'app-revision','data-lecaa-revision':'guia-v45.3'},'Senzilles · Detallades · ARASAAC · Edició 45.3')),b);}
+function footer(){const b=h('button',{type:'button'},'Crèdits');b.onclick=showCredits;return h('footer',{class:'page-footer'},h('div',{class:'stack',style:'gap:6px'},h('div',{class:'foot-note'},icon('lock'),h('span',{},'Els perfils es desen només en aquest navegador i dispositiu, també en línia. Desa una còpia des de Còpies de seguretat.')),h('small',{class:'app-revision','data-lecaa-revision':'guia-v45.4'},'Senzilles · Detallades · ARASAAC · Edició 45.4')),b);}
 const CREDIT_INSTITUTIONS=[{"id":"utac","name":"UTAC","caption":"Unitat de Tècniques Augmentatives de Comunicació","url":"https://www.utac.cat/","src":"recursos/deacfb119b10a0292d54.png"},{"id":"ub","name":"Universitat de Barcelona","url":"https://web.ub.edu/","src":"recursos/1f599190ee5169f97a5b.png"},{"id":"fbg","name":"Fundació Bosch i Gimpera","url":"https://www.fbg.ub.edu/","src":"recursos/628aded9b78535071c1b.png"},{"id":"educacio","name":"Departament d’Educació i Formació Professional","caption":"UTAC Educació · Departament d’Educació i Formació Professional","url":"https://educacio.gencat.cat/","src":"recursos/c08e9664d4dbdbf52718.png"},{"id":"drets","name":"Departament de Drets Socials i Inclusió","caption":"UTAC Sírius · Departament de Drets Socials i Inclusió","url":"https://dretssocials.gencat.cat/","src":"recursos/b7e7083a8f0015176c7d.png"}];
 const CREDIT_TOOLS=[
  ['Activitats i aplicació','Claude','Anthropic','https://claude.ai/'],
@@ -2450,11 +2636,14 @@ function mountStage(nodes,taskType=null){
  if(stage.classList.contains('welcome')){stage.style.setProperty('--classroom-image','url("'+CLASSROOM_ART+'")');for(const b of stage.querySelectorAll('.guide-bubble')){const img=b.querySelector('img');if(img)img.src=GUIDE_CUTOUTS[b.dataset.guide]||img.src;}}else stage.style.removeProperty('--classroom-image');
  for(const n of (main.querySelector('.task-content')||main).children){if(!n.classList.contains('mentor'))n.classList.add('task-arrival');}
  Access.locked=false;clearTimeout(Access.lockTimer);Access.stats={sels:0,cycles:0};
+ stage.classList.toggle('gaze-access',gazeMode(S.p.access.mode));
+ Access.setRest(false);stage.querySelector(':scope>[data-rest]')?.remove();stage.classList.remove(...[...stage.classList].filter(c=>c.startsWith('has-rest')));
+ const rest=restCell(S.p);if(rest){stage.append(rest);stage.classList.add('has-rest','has-rest-'+rest.dataset.pos,'has-rest-size-'+rest.dataset.size);}
  TaskLayout.watch(stage);
  return{stage,main,ctl};
 }
 
-function presView(p,rerender){const s=p.pres;const set=(k,v,txt)=>{s[k]=v;save(p,`Presentació: ${txt} → ${v}`);};const name=h('input',{type:'text',value:p.name});name.onchange=()=>{if(name.value.trim()){p.name=name.value.trim();save(p,'Nom canviat');}};const gs=h('div',{class:'guide-options'},...GUIDES.map(g=>{const b=h('button',{class:'guide-option',type:'button','aria-pressed':s.guide===g[0]?'true':'false','aria-label':g[1]},guideImage(g[0]),g[1]);b.onclick=()=>{set('guide',g[0],'guia');gs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));};return b;}));const avs=h('div',{class:'row'},...AVATARS.map((a,i)=>{const b=h('button',{type:'button',class:'avatar-option','aria-label':'Emblema '+(i+1),'aria-pressed':p.avatar===a?'true':'false'},avatarImage(a));b.onclick=()=>{p.avatar=a;save(p,'Emblema de perfil');avs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));};return b;}));const vs=Voice.getCatalanVoices();const vo=sel(s.voiceURI||'', [['','Automàtica · català'],...vs.map(v=>[v.voiceURI,v.name])],v=>{set('voiceURI',v,'veu');Voice.pick(v);});const test=h('button',{type:'button',class:'btn ghost small'},icon('listen'),'Escolta una mostra');test.onclick=()=>{Voice.pick(s.voiceURI);Voice.rate=s.rate||.9;Voice.volume=s.volume??1;Voice.say('Hola! Comencem a llegir i escriure.');};return h('div',{class:'grid2'},h('div',{class:'card stack'},field('Nom',name),h('div',{class:'f'},h('b',{},'Emblema del perfil'),avs),field('Mida de les imatges i lletres',sel(s.tile||'l',[['m','Mitjana'],['l','Gran'],['xl','Molt gran']],v=>set('tile',v,'mida'))),h('div',{class:'f'},h('b',{},'Personatge guia'),gs),h('p',{class:'muted',style:'font-size:12px'},'Els guies tenen animacions de benvinguda, confirmació, comiat, instrucció, ajuda, pausa i repòs. Amb «Reduir transicions» es mostren estàtics. Si el guia coincideix amb una paraula del corpus, aquesta paraula s’exclou de les activitats.')),h('div',{class:'card stack'},h('h3',{},'Veu i so'),field('Veu catalana del dispositiu',vo),h('div',{class:'voice-status'},vs.length?'Veu catalana disponible. Pots comparar les veus instal·lades.':'No s’ha detectat una veu catalana instal·lada. El navegador intentarà llegir en català; comprova la pronunciació abans de la sessió.'),test,field('Velocitat de la veu sintètica',sel(s.rate,[[.7,'Lenta'],[.9,'Normal'],[1.1,'Ràpida']],v=>set('rate',+v,'velocitat'))),field('Volum',sel(s.volume,[[.5,'Baix'],[.8,'Mitjà'],[1,'Alt']],v=>set('volume',+v,'volum'))),chk('Sons de confirmació i d’ajuda',s.sounds!==false,v=>set('sounds',v,'sons')),chk('Reduir transicions',s.reduceMotion,v=>set('reduceMotion',v,'moviment')),chk('Dir el nom de les imatges abans de respondre',s.nameImages!==false,v=>set('nameImages',v,'dir imatges')),h('div',{class:'stack'},chk('Mostrar el botó «Acabar» durant les tasques',s.showAcabar!==false,v=>set('showAcabar',v,'botó acabar')),h('p',{class:'muted',style:'font-size:12px;margin:0'},'L’adult decideix si l’alumne pot acabar la sessió amb aquest botó. Si es desactiva, «Acabar» no apareix durant les tasques. La selecció es conserva per a aquest perfil.')),chk('Mostrar «Ajuda»',s.showAjuda!==false,v=>set('showAjuda',v,'botó ajuda')),(()=>{const i=h('input',{type:'url',value:s.commUrl||'',placeholder:'https://…'});i.onchange=()=>set('commUrl',i.value.trim(),'comunicador');return field('Comunicador web (opcional)',i);})()));}
+function presView(p,rerender){const s=p.pres;const set=(k,v,txt)=>{s[k]=v;save(p,`Presentació: ${txt} → ${v}`);};const name=h('input',{type:'text',value:p.name});name.onchange=()=>{if(name.value.trim()){p.name=name.value.trim();save(p,'Nom canviat');}};const gs=h('div',{class:'guide-options'},...GUIDES.map(g=>{const b=h('button',{class:'guide-option',type:'button','aria-pressed':s.guide===g[0]?'true':'false','aria-label':g[1]},guideImage(g[0]),g[1]);b.onclick=()=>{set('guide',g[0],'guia');gs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));};return b;}));const avs=h('div',{class:'row'},...AVATARS.map((a,i)=>{const b=h('button',{type:'button',class:'avatar-option','aria-label':'Emblema '+(i+1),'aria-pressed':p.avatar===a?'true':'false'},avatarImage(a));b.onclick=()=>{p.avatar=a;save(p,'Emblema de perfil');avs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));};return b;}));const vs=Voice.getCatalanVoices();const vo=sel(s.voiceURI||'', [['','Automàtica · català'],...vs.map(v=>[v.voiceURI,v.name])],v=>{set('voiceURI',v,'veu');Voice.pick(v);});const test=h('button',{type:'button',class:'btn ghost small'},icon('listen'),'Escolta una mostra');test.onclick=()=>{Voice.pick(s.voiceURI);Voice.rate=s.rate||.9;Voice.volume=s.volume??1;Voice.say('Hola! Comencem a llegir i escriure.');};return h('div',{class:'grid2'},h('div',{class:'card stack'},field('Nom',name),h('div',{class:'f'},h('b',{},'Emblema del perfil'),avs),field('Mida de les imatges i lletres',sel(s.tile||'l',[['m','Mitjana'],['l','Gran'],['xl','Molt gran']],v=>set('tile',v,'mida'))),h('div',{class:'f'},h('b',{},'Personatge guia'),gs),h('p',{class:'muted',style:'font-size:12px'},'Els guies tenen animacions de benvinguda, confirmació, comiat, instrucció, ajuda, pausa i repòs. Amb «Reduir transicions» es mostren estàtics. Si el guia coincideix amb una paraula del corpus, aquesta paraula s’exclou de les activitats.')),h('div',{class:'card stack'},h('h3',{},'Veu i so'),field('Veu catalana del dispositiu',vo),h('div',{class:'voice-status'},vs.length?'Veu catalana disponible. Pots comparar les veus instal·lades.':'No s’ha detectat una veu catalana instal·lada. El navegador intentarà llegir en català; comprova la pronunciació abans de la sessió.'),test,field('Velocitat de la veu sintètica',sel(s.rate,[[.7,'Lenta'],[.9,'Normal'],[1.1,'Ràpida']],v=>set('rate',+v,'velocitat'))),field('Volum',sel(s.volume,[[.5,'Baix'],[.8,'Mitjà'],[1,'Alt']],v=>set('volume',+v,'volum'))),chk('Sons de confirmació i d’ajuda',s.sounds!==false,v=>set('sounds',v,'sons')),chk('Reduir transicions',s.reduceMotion,v=>set('reduceMotion',v,'moviment')),chk('Dir el nom de les imatges abans de respondre',s.nameImages!==false,v=>set('nameImages',v,'dir imatges')),h('div',{class:'stack'},chk('Obligar a escoltar tot l’enunciat i totes les opcions abans de respondre',s.waitPresentation===true,v=>set('waitPresentation',v,'esperar la presentació')),h('p',{class:'muted',style:'font-size:12px;margin:0'},'Desactivat: l’alumne pot respondre des del principi, amb qualsevol accés, i la locució s’interromp en respondre. Activat: no es pot seleccionar res fins que s’acaba la presentació.')),h('div',{class:'stack'},chk('Mostrar el botó «Acabar» durant les tasques',s.showAcabar!==false,v=>set('showAcabar',v,'botó acabar')),h('p',{class:'muted',style:'font-size:12px;margin:0'},'L’adult decideix si l’alumne pot acabar la sessió amb aquest botó. Si es desactiva, «Acabar» no apareix durant les tasques. La selecció es conserva per a aquest perfil.')),chk('Mostrar «Ajuda»',s.showAjuda!==false,v=>set('showAjuda',v,'botó ajuda')),(()=>{const i=h('input',{type:'url',value:s.commUrl||'',placeholder:'https://…'});i.onchange=()=>set('commUrl',i.value.trim(),'comunicador');return field('Comunicador web (opcional)',i);})()));}
 // Timbral feedback with a soft bell envelope. Speech always has priority.
 Tone.duck=function(active){if(this.master&&this.ctx){this.master.gain.cancelScheduledValues(this.ctx.currentTime);this.master.gain.setTargetAtTime(active?.22:1,this.ctx.currentTime,.025);}};
 Tone.play=function(kind){if(!this.on)return;try{this.ctx=this.ctx||new(window.AudioContext||window.webkitAudioContext)();if(this.ctx.state==='suspended')this.ctx.resume();if(!this.master){this.master=this.ctx.createGain();this.master.connect(this.ctx.destination);}const notes=({ok:[523.25,659.25,783.99],help:[440,554.37],finish:[523.25,659.25,783.99,1046.5],pause:[440,392],resume:[392,523.25],start:[523.25,659.25]})[kind]||[392];const vol=(Voice.volume??1)*.052;notes.forEach((f,i)=>{const t=this.ctx.currentTime+i*.09;[1,2,3.02].forEach((harm,j)=>{const o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type='sine';o.frequency.value=f*harm;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*[1,.18,.06][j],t+.009);g.gain.exponentialRampToValueAtTime(.00001,t+.35);o.connect(g).connect(this.master);o.start(t);o.stop(t+.37);});});}catch(e){}};
@@ -3247,6 +3436,10 @@ const TaskLayout={
 window.addEventListener('resize',()=>TaskLayout.schedule());
 document.fonts?.ready.then(()=>TaskLayout.schedule());
 document.fonts?.addEventListener('loadingdone',()=>TaskLayout.schedule());
+
+/* LECAA 45.4: the focus cue is off unless the adult turns it on. */
+const cueOffLoad=Store.load.bind(Store);
+Store.load=function(){const result=cueOffLoad();if(this.data&&!this.data.cueDefault454){for(const p of Object.values(this.data.profiles||{})){if(!p.access?.cueAudio)continue;p.access.cueAudio=false;logChange(p,'LECAA 45.4: la pista auditiva en enfocar queda desactivada per defecte. Es pot activar a Accés.','auto');}this.data.cueDefault454=true;this.save();}return result;};
 
 /* ===== Boot ===== */
 (async function boot() {

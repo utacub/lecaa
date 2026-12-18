@@ -1,6 +1,6 @@
 # LECAA
 
-**Lectura i Escriptura per a usuaris de Comunicació Augmentativa i Alternativa** · Edició 45.3 (5 de novembre de 2026)
+**Lectura i Escriptura per a usuaris de Comunicació Augmentativa i Alternativa** · Edició 45.4 (18 de desembre de 2026)
 
 LECAA és una aplicació web per practicar les bases del codi escrit en català. Inclou activitats de so inicial, rima, correspondència entre lletres i sons, lectura de paraules i construcció de paraules amb un teclat reduït. A «Lletra i so» i «Construeix la paraula», el botó «Activar teclat sencer» permet escriure la resposta amb tot el teclat. Totes les respostes es donen seleccionant, de manera que no cal respondre oralment. Es pot fer servir amb selecció directa, ratolí, lector ocular o un o dos commutadors.
 
@@ -34,6 +34,18 @@ A «Lletra i so» i «Construeix la paraula» hi ha el botó «Activar teclat se
 
 L'opció es desa per a cada alumne i per a cada activitat per separat. També es pot canviar a Opcions avançades › Pla, on el selector «Teclat en pantalla» permet triar el teclat de LECAA o el del sistema. Els canvis i les comprovacions són a [`historial/Canvis_v45.2_2026-10-29.md`](historial/Canvis_v45.2_2026-10-29.md).
 
+### Lector ocular i encercament
+
+Amb qualsevol forma d'accés, l'alumne pot respondre des que apareix l'activitat, sense esperar que es diguin totes les opcions. A Opcions avançades › Presentació es pot obligar a escoltar-ho tot abans de respondre.
+
+A Opcions avançades › Accés:
+
+- Amb lector ocular hi ha una cel·la de descans, de posició i mida configurables. Quan l'alumne hi fixa la mirada, la mirada deixa de seleccionar fins que s'hi torna a fixar.
+- El temps de selecció es pot mostrar amb una capa semitransparent que creix d'esquerra a dreta, amb el marc de selecció, o amb tots dos.
+- La pista auditiva en enfocar cada element està desactivada per defecte.
+
+Els canvis i les comprovacions són a [`historial/Canvis_v45.4_2026-12-18.md`](historial/Canvis_v45.4_2026-12-18.md).
+
 ## Dades i privacitat
 
 Els perfils, el progrés, les fotografies i els àudios personalitzats es desen només al navegador del dispositiu. LECAA no els envia a cap servidor, no té comptes en línia i no sincronitza dades entre dispositius. A l'iPad i l'iPhone, l'aplicació instal·lada desa les dades a part de Safari. Per canviar de dispositiu, de navegador o de manera d'obrir l'aplicació, cal exportar una còpia de seguretat des de l'aplicació i importar-la a l'altre lloc. Aquesta còpia conté dades personals i s'ha de conservar en privat.
@@ -46,8 +58,8 @@ Cada perfil té una contrasenya per entrar a la zona d'adult. Si s'oblida, l'enl
 |---|---|
 | [`docs/`](docs/) | Guia i marc teòric, instruccions (LLEGEIX-ME), fonts i llicències, i sumes de comprovació de l'edició 45. |
 | [`index.html`](index.html), [`recursos/`](recursos/) | Versió en línia de l'aplicació. |
-| [`eines/`](eines/) | Script que genera la versió en línia a partir del fitxer únic. |
-| [`historial/`](historial/) | Canvis i verificacions de les edicions 42 a 45.3, auditoria de l'edició 41 i indicacions de les il·lustracions. |
+| [`eines/`](eines/) | Scripts que generen la versió en línia a partir del fitxer únic, i el que aplica els canvis de l'edició 45.4. |
+| [`historial/`](historial/) | Canvis i verificacions de les edicions 42 a 45.4, auditoria de l'edició 41 i indicacions de les il·lustracions. |
 
 ## Llicència
 
